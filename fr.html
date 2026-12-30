@@ -94,11 +94,13 @@ nav{display:flex;gap:4px;margin-left:auto}nav a{flex:none;padding:15px 10px;text
 .bilan{font-weight:700;margin-top:14px}.vue .cat{grid-template-columns:5em minmax(0,1fr) 5em;padding:8px 0;cursor:default}
 .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.act button{border:1px solid var(--ink);background:none;padding:0 18px;font-weight:700}.act button:first-child{background:var(--y);border-color:var(--y);color:#0d1540}
 @media(max-width:820px){.vue{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.pas button{font-size:13px;letter-spacing:-.02em}.pas button{display:block;align-self:start}.pas button:nth-child(even)::before{margin-bottom:28px}}
+#ajout{min-height:26px;margin-top:10px;font-weight:700}.fil{margin-top:12px}.vue tr,.vue .cat{scroll-margin:120px 0 70px}.vue tr.neuf td,.vue .cat.neuf{background:light-dark(#cfdaff,#2b3f94);animation:neuf 1s ease-out 2}@keyframes neuf{50%{background:#8ea2ec}}
 </style>
 <section class="band" id="chain"><div class="in"><h2>Suivez neuf lignes de ventes, du fichier brut au graphique</h2>
 <p class="mut" style="margin-top:10px">Touchez une étape pour voir l’état des données et le code qui les y amène. Ajoutez une vente : elle traverse toute la chaîne.</p>
-<div class="fil"><div class="pas" role="tablist" id="pas"></div><div class="vue" id="vue" role="tabpanel"><div><h3 id="vt"></h3><p id="vd" class="mut"></p><div class="scroll" id="vx"></div><p class="bilan" id="vb"></p></div><div><h3 id="vl"></h3><pre id="vc" style="margin-top:14px"></pre></div></div></div>
 <div class="act"><button id="suiv">Étape suivante</button><button id="plus">Ajouter une vente</button></div>
+<p id="ajout" role="status"></p>
+<div class="fil"><div class="pas" role="tablist" id="pas"></div><div class="vue" id="vue" role="tabpanel"><div><h3 id="vt"></h3><p id="vd" class="mut"></p><div class="scroll" id="vx"></div><p class="bilan" id="vb"></p></div><div><h3 id="vl"></h3><pre id="vc" style="margin-top:14px"></pre></div></div></div>
 <p class="small mut" style="margin-top:10px">Données fictives. En jaune : ce qui pose problème dans le fichier reçu.</p>
 </div></section>
 
@@ -509,10 +511,14 @@ DIVIDE (
     CALCULATE ( [CA], ALLSELECTED ( ca_magasin ) )
 )`]];
 $('pas').innerHTML=E.map((e,i)=>`<button role="tab" aria-controls="vue" data-i="${i}">${e[0]}</button>`).join('');
-const show=()=>{const e=E[k];$('vt').textContent=e[1];$('vd').textContent=e[2];$('vx').innerHTML=e[3]();$('vb').textContent=e[4]();$('vl').textContent=e[5];$('vc').textContent=e[6]();[...$('pas').children].forEach((b,i)=>b.setAttribute('aria-selected',i===k));$('suiv').textContent=k===4?'Revenir à la source':'Étape suivante'};
+const show=()=>{const e=E[k];$('ajout').textContent='';$('vt').textContent=e[1];$('vd').textContent=e[2];$('vx').innerHTML=e[3]();$('vb').textContent=e[4]();$('vl').textContent=e[5];$('vc').textContent=e[6]();[...$('pas').children].forEach((b,i)=>b.setAttribute('aria-selected',i===k));$('suiv').textContent=k===4?'Revenir à la source':'Étape suivante'};
 $('pas').onclick=e=>{const b=e.target.closest('button');if(b){k=+b.dataset.i;show()}};
 $('suiv').onclick=()=>{k=(k+1)%5;show()};
-$('plus').onclick=()=>{raw.push([String(109+nb),...more[nb%more.length]]);nb++;show()};
+$('plus').onclick=()=>{raw.push([String(109+nb),...more[nb%more.length]]);nb++;show();
+ const v=raw[raw.length-1],t=v[2].trim(),ville=t[0].toUpperCase()+t.slice(1).toLowerCase(),ok=v[4]!=='',L=[...$('vx').querySelectorAll('tbody tr,.cat')];
+ const l=k<2?L[L.length-1]:!ok?null:k===2?L[L.length-1]:L.find(e=>e.firstElementChild.textContent===ville);
+ $('ajout').textContent=ok?`Vente ${v[0]} ajoutée : ${ville}, ${v[3]}, ${eur(+v[4].replace(',','.'))} €.`:`Vente ${v[0]} ajoutée sans montant : elle part en quarantaine à l’étape Transformer.`;
+ if(l){l.classList.add('neuf');const r=l.getBoundingClientRect();if(r.bottom>innerHeight-10||r.top<110)l.scrollIntoView({block:'nearest',behavior:document.documentElement.classList.contains('doux')?'auto':'smooth'})}};
 show();
 
 const T={recup:[
