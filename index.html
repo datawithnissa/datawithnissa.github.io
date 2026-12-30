@@ -94,13 +94,13 @@ nav{display:flex;gap:4px;margin-left:auto}nav a{flex:none;padding:15px 10px;text
 .bilan{font-weight:700;margin-top:14px}.vue .cat{grid-template-columns:5em minmax(0,1fr) 5em;padding:8px 0;cursor:default}
 .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.act button{border:1px solid var(--ink);background:none;padding:0 18px;font-weight:700}.act button:first-child{background:var(--y);border-color:var(--y);color:#0d1540}
 @media(max-width:820px){.vue{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.pas button{font-size:13px;letter-spacing:-.02em}.pas button{display:block;align-self:start}.pas button:nth-child(even)::before{margin-bottom:28px}}
-#ajout{min-height:26px;margin-top:10px;font-weight:700}.fil{margin-top:12px}.vue tr,.vue .cat{scroll-margin:120px 0 70px}.vue td,.vue .cat,#plus{transition:background-color .8s,color .8s}.vue tr.neuf td,.vue .cat.neuf,.act #plus.neuf{background:#ffd84a;color:#0d1540;transition-duration:.15s}.vue tr.neuf mark{outline:1px solid #0d1540}
+#ajout{min-height:26px;margin-top:10px;font-weight:700}.vue tr,.vue .cat{scroll-margin:120px 0 70px}.vue td,.vue .cat,#plus{transition:background-color .8s,color .8s}.vue tr.neuf td,.vue .cat.neuf,.act #plus.neuf{background:#ffd84a;color:#0d1540;transition-duration:.15s}.vue tr.neuf mark{outline:1px solid #0d1540}
 </style>
 <section class="band" id="chain"><div class="in"><h2>Follow nine sales rows, from raw file to chart</h2>
 <p class="mut" style="margin-top:10px">Tap a step to see the state of the data and the code that got it there. Add a sale and it travels through the whole chain.</p>
+<div class="fil"><div class="pas" role="tablist" id="pas"></div><div class="vue" id="vue" role="tabpanel"><div><h3 id="vt"></h3><p id="vd" class="mut"></p><div class="scroll" id="vx"></div><p class="bilan" id="vb"></p></div><div><h3 id="vl"></h3><pre id="vc" style="margin-top:14px"></pre></div></div></div>
 <div class="act"><button id="suiv">Next step</button><button id="plus">Add a sale</button></div>
 <p id="ajout" role="status"></p>
-<div class="fil"><div class="pas" role="tablist" id="pas"></div><div class="vue" id="vue" role="tabpanel"><div><h3 id="vt"></h3><p id="vd" class="mut"></p><div class="scroll" id="vx"></div><p class="bilan" id="vb"></p></div><div><h3 id="vl"></h3><pre id="vc" style="margin-top:14px"></pre></div></div></div>
 <p class="small mut" style="margin-top:10px">Fictional data. In yellow: what is wrong in the file as received.</p>
 </div></section>
 
